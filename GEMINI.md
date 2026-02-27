@@ -258,8 +258,8 @@ const skills = [
 
 ## 📚 Resources
 
-- **All Skills**: See [SKILLS.md](./SKILLS.md)
-- **Skill Source**: [antigravity-awesome-skills](https://github.com/vudovn/antigravity-awesome-skills)
+- **Semua Skill**: Lihat [SKILLS.md](./SKILLS.md)
+- **Sumber**: Database Terintegrasi AQNIMA Project
 - **Gemini Docs**: [Google AI Studio](https://ai.google.dev/)
 - **Examples**: Check `/lab` directory
 

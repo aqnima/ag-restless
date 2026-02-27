@@ -63,8 +63,8 @@ A: Ya, tentu saja. Anda hanya perlu menyertakan pemberitahuan hak cipta asli.
 **Q: Apakah saya harus membuka kode sumber aplikasi saya jika menggunakan ini?**  
 A: Tidak wajib. Lisensi MIT tidak mewajibkan Anda untuk mempublikasikan kode sumber Anda sendiri.
 
-**Q: Bolehkah saya menghapus nama penulis asli?**  
-A: Tidak boleh. Anda harus tetap mencantumkan hak cipta pengembang awal.
+**Q: Bolehkah saya menghapus nama penulis/proyek asli?**  
+A: Tidak boleh. Anda harus tetap mencantumkan hak cipta pengembang awal (Antigravity Kit) dan pengembang evolusi saat ini (AQNIMA Project) sesuai lisensi MIT.
 
 ---
 

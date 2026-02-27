@@ -273,5 +273,5 @@ Instructions, examples, and best practices...
 
 ---
 
-*For the complete list of all 550 skills, explore the `.agent/skills` directory or visit [antigravity-awesome-skills](https://github.com/vudovn/antigravity-awesome-skills)*
+*Untuk daftar lengkap seluruh 950+ skill, jelajahi direktori `.agent/skills` atau hubungi Bot.*
 

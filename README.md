@@ -110,24 +110,14 @@ git clone https://github.com/aqnima/ag-restless.git .
 Sistem ini dirancang untuk langsung terdeteksi oleh Antigravity IDE. Segera setelah dibuka, Agen akan menyambut Anda dengan protokol `/onboard`.
 
 ## Documentation
+ 
+ - **[Online Docs](https://github.com/aqnima/ag-restless/wiki)** - Hubungi Bot atau buka Wiki untuk dokumentasi lengkap.
 
-- **[Web App Example](https://antigravity-kit-v2.vercel.app/docs/guide/examples/brainstorm)** - Step-by-step guide to creating a web application
-- **[Online Docs](https://antigravity-kit-v2.vercel.app/docs)** - Browse all documentation online
-
-## Buy me coffee
-
-<p align="center">
-  <a href="https://buymeacoffee.com/vudovn">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" />
-  </a>
-</p>
-
-<p align="center"> - or - </p>
-
-<p align="center">
-  <img src="https://img.vietqr.io/image/mbbank-0779440918-compact.jpg" alt="Buy me coffee" width="200" />
-</p>
-
-## License
-
-MIT © Vudovn
+## Support & Identification
+ 
+ - **Maintainer**: AQNIMA Project
+ - **Vision**: Unified AI Evolution
+ 
+ ## License
+ 
+ MIT © 2026 AQNIMA Project

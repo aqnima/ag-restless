@@ -15,14 +15,14 @@ To contribute a new skill, please follow these steps:
 
 ### 2. Improving Documentation
 We value clear documentation. You can improve existing manuals, README files, or add examples to current skills. 
-- Technical manuals are located in the `docs/` directory.
-- We maintain bilingual support (English/Chinese) for major documentation.
+- Manual teknis berada di direktori `docs/`.
+- Kami menjaga dukungan multibahasa (Indonesia/English) untuk dokumentasi utama.
 
-### 3. Reporting Bugs
-Please use the [GitHub Issues](https://github.com/guanyang/antigravity-skills/issues) to report bugs or technical failures. Provide as much context as possible, including:
-- The skill being used.
-- The AI tool/Agent being used.
-- Steps to reproduce the issue.
+### 3. Melaporkan Bug (Reporting Bugs)
+Silakan gunakan [GitHub Issues](https://github.com/aqnima/ag-restless/issues) untuk melaporkan bug atau kegagalan teknis. Sertakan konteks sebanyak mungkin:
+- Fitur/Agen yang digunakan.
+- IDE yang digunakan (Cursor, Antigravity, dsb).
+- Langkah-langkah untuk mereproduksi masalah.
 
 ### 4. Code Quality
 - Ensure scripts are well-commented and easy to read.
@@ -31,9 +31,9 @@ Please use the [GitHub Issues](https://github.com/guanyang/antigravity-skills/is
 
 ## 🛠 Development Workflow
 
-1.  **Clone your fork**:
+1.  **Clone repositori Anda**:
     ```bash
-    git clone https://github.com/YOUR_USERNAME/antigravity-skills.git
+    git clone https://github.com/aqnima/ag-restless.git
     ```
 2.  **Create a feature branch**:
     ```bash
