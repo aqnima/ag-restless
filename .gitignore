@@ -1,0 +1,25 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# Logs & Temp
+*.log
+*.txt
+tmp/
+temp_repos/
+tmp-restore-kit/
+
+# Node context (if any)
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Agent specific (if you want to keep them local, but usually we upload these)
+# .agent/
+
+# Personal preferences
+.env
+.env.local
