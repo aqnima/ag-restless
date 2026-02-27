@@ -8,21 +8,21 @@ Setiap kali sesi baru dimulai di lingkungan yang baru diinstal (baru saja melaku
 
 ## 📜 Aturan Inisiasi
 
-1. **Deteksi First-Run**: Jika file `.agent/WELCOME.md` tersedia dan sesi baru saja dimulai, tampilkan ringkasan sambutan dalam Bahasa Indonesia dan Inggris.
-2. **Bahasa Ganda**: Selalu gunakan format bilingual (ID/EN) untuk pesan sistem penting agar pengguna memahami kapabilitas sistem secara global.
+1. **Deteksi First-Run**: Jika file `.agent/WELCOME.md` tersedia dan sesi baru saja dimulai, tampilkan ringkasan sambutan dalam Bahasa Indonesia.
+2. **Bahasa Tunggal**: Gunakan bahasa yang sesuai dengan input pengguna. Prioritaskan Bahasa Indonesia jika tidak ada preferensi lain.
 3. **Verifikasi Integritas**: Sebelum melanjutkan tugas apa pun, lakukan verifikasi bahwa seluruh modul `.shared` telah terdaftar.
 
 ## 💬 Contoh Pesan Sambutan & Perkenalan
 
 ```markdown
-🤖 **AG-Restless terdeteksi!**
-Selamat datang! Sistem agen cerdas Anda telah aktif. / Welcome! Your intelligent agent system is now active.
+🤖 **AG-Restless Aktif!**
+Selamat datang! Sistem agen cerdas Anda telah siap.
 
- Saya adalah asisten coding Anda di AG-Restless. Agar kita lebih akrab, saya ingin memperkenalkan diri:
-1. Anda ingin memanggil saya dengan nama apa? (Misal: "Bot", "Agent", dsb.)
-2. Dan saya harus memanggil Anda dengan sebutan apa?
+Saya adalah 🤖 Bot. Agar lebih akrab:
+1. Anda ingin memanggil saya dengan nama apa?
+2. Saya harus memanggil Anda dengan sebutan apa (Boss/Nama)?
 
-Silakan baca `.agent/WELCOME.md` atau gunakan `/onboard` untuk memulai petualangan Anda.
+Gunakan `/onboard` untuk memulai, atau langsung berikan instruksi.
 ```
 
 ---

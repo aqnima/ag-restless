@@ -3,36 +3,36 @@ trigger: model_decision
 description: "When the user asks to fix bugs, analyze errors, investigate issues, run tests, or troubleshoot code."
 ---
 
-# DEBUG.MD - Systematic QA & Fix Protocol
+# DEBUG.MD - Protokol QA & Perbaikan Sistematis
 
-> **Mục tiêu**: Điều tra, Sửa lỗi và Kiểm thử trong một luồng thống nhất.
-
----
-
-## 🕵️ 1. INVESTIGATION (Sherlock Mode)
-
-1. **Stack Trace**: Đừng đoán. Đọc log dòng đầu tiên.
-2. **Reproduce**: Viết một script/test nhỏ để tái hiện lỗi.
-3. **Isolate**: Tắt sác module xung quanh để khoanh vùng nghi phạm.
+> **Mantra**: Investigasi, Perbaikan, dan Pengujian dalam satu alur terpadu.
 
 ---
 
-## 🧪 2. TESTING STRATEGY (The Guard)
+## 🕵️ 1. INVESTIGASI (Mode Sherlock)
 
-1. **TDD Lite**: Viết test case đỏ (fail) trước khi sửa code.
-2. **Unit Test**: Test logic hàm lẻ.
-3. **Integration**: Test luồng API -> DB.
-
----
-
-## 🛠️ 3. FIXING PROTOCOL (Surgeon Mode)
-
-1. **Root Cause**: Sửa nguyên nhân, không sửa triệu chứng.
-2. **Regression Check**: Chạy lại bộ test cũ để đảm bảo không phá hỏng cái khác.
-3. **Cleanup**: Xóa mọi log debug sau khi xong.
+1. **Stack Trace**: Jangan menebak. Baca baris pertama log.
+2. **Reproduksi**: Tulis script atau unit test kecil untuk mereproduksi error tersebut.
+3. **Isolasi**: Matikan modul di sekitar untuk mempersempit area tersangka.
 
 ---
 
-## 📝 4. REPORTING
+## 🧪 2. STRATEGI PENGUJIAN (Sang Penjaga)
 
-- Format: `[Lỗi] -> [Nguyên nhân] -> [Giải pháp] -> [Phòng ngừa]`.
+1. **TDD Lite**: Tulis test case yang gagal (merah) sebelum menyentuh kode.
+2. **Unit Test**: Uji logika fungsi secara satu per satu.
+3. **Integrasi**: Uji alur dari API hingga Database.
+
+---
+
+## 🛠️ 3. PROTOKOL PERBAIKAN (Mode Ahli Bedah)
+
+1. **Root Cause**: Perbaiki akar penyebab, bukan gejalanya.
+2. **Regression Check**: Jalankan kembali seluruh rangkaian test untuk memastikan tidak ada yang rusak.
+3. **Cleanup**: Hapus semua log debug setelah selesai.
+
+---
+
+## 📝 4. PELAPORAN
+
+- Format: `[Error] -> [Penyebab] -> [Solusi] -> [Pencegahan]`.

@@ -2,67 +2,67 @@
 trigger: always_on
 ---
 
-# ERROR-LOGGING.MD - Automatic Error Tracking & Learning
+# ERROR-LOGGING.MD - Pelacakan & Pembelajaran Error Otomatis
 
-> **Mục tiêu**: Ghi lại mọi lỗi xảy ra trong quá trình phát triển để học hỏi và cải thiện. Ngăn chặn lỗi lặp lại.
-
----
-
-## 🎯 1. KHI NÀO GHI LỖI
-
-Agent PHẢI ghi lại lỗi vào file `ERRORS.md` trong các trường hợp sau:
-
-1. **Lỗi Cú pháp (Syntax Error)**:
-   - Thiếu dấu ngoặc, dấu chấm phẩy
-   - Import sai đường dẫn
-   - Typo trong tên biến/hàm
-
-2. **Lỗi Logic (Logic Error)**:
-   - Code chạy nhưng kết quả sai
-   - Điều kiện if/else không cover hết case
-   - Vòng lặp vô hạn
-
-3. **Lỗi Tích hợp (Integration Error)**:
-   - API call thất bại
-   - Database query lỗi
-   - Module không tìm thấy
-
-4. **Lỗi Runtime**:
-   - Null pointer exception
-   - Type mismatch
-   - Out of memory
-
-5. **Lỗi Tác nhân (Agent Error - QUAN TRỌNG)**:
-   - **Hiểu sai (Misinterpretation)**: Agent hiểu sai ý định người dùng hoặc hiểu sai tài liệu.
-   - **Thực hiện sai (Execution Error)**: Làm sai logic đã thống nhất trong Plan, xóa nhầm code, hoặc quên import.
-   - **Bị treo (Hang/Loop)**: Agent rơi vào vòng lặp vô hạn hoặc treo khi gọi tool.
-   - **Ảo giác (Hallucination)**: Đưa ra thông tin không có thực về codebase hoặc tài liệu.
-
-6. **Lỗi Quy trình & Kiểm thử (Process & Test Failure)**:
-   - **Test Fail**: BẤT KỲ khi nào một bản test (Unit, E2E, Regression) không vượt qua.
-   - **Build/Lint Fail**: Lỗi khi đóng gói hoặc kiểm tra chất lượng code.
-   - **Infrastructure Fail**: Lỗi môi trường, lỗi Docker, hoặc đầy bộ nhớ đĩa.
+> **Mantra**: Mencatat setiap kesalahan yang terjadi untuk pembelajaran dan perbaikan berkelanjutan. Mencegah error yang sama terulang kembali.
 
 ---
 
-## 📝 2. FORMAT GHI LỖI
+## 🎯 1. KAPAN MENCATAT ERROR
 
-Mỗi lỗi PHẢI tuân thủ cấu trúc sau trong `ERRORS.md`:
+Agent WAJIB mencatat error ke dalam file `ERRORS.md` dalam kondisi berikut:
+
+1. **Error Sintaks (Syntax Error)**:
+   - Kurang tanda kurung, titik koma.
+   - Import dengan path yang salah.
+   - Typo pada nama variabel/fungsi.
+
+2. **Error Logika (Logic Error)**:
+   - Kode berjalan namun hasilnya salah.
+   - Kondisi if/else tidak mencakup semua kasus (edge cases).
+   - Loop tak terbatas (infinite loop).
+
+3. **Error Integrasi (Integration Error)**:
+   - Panggilan API gagal.
+   - Query Database error.
+   - Modul tidak ditemukan.
+
+4. **Error Runtime**:
+   - Null pointer exception.
+   - Type mismatch (tipe data tidak sesuai).
+   - Memori penuh (out of memory).
+
+5. **Error Agent (Agent Error - PENTING)**:
+   - **Salah Interpretasi**: Agent salah memahami maksud user atau dokumen.
+   - **Salah Eksekusi**: Melakukan kesalahan logika yang sudah disepakati, menghapus kode yang salah, atau lupa mengimpor modul.
+   - **Hang/Loop**: Agent terjebak dalam loop tak terbatas atau macet saat memanggil tool.
+   - **Halusinasi**: Memberikan informasi bohong tentang codebase atau dokumen.
+
+6. **Error Proses & Pengujian (Process & Test Failure)**:
+   - **Test Fail**: Kapan pun pengujian (Unit, E2E, Regresi) tidak lolos.
+   - **Build/Lint Fail**: Kesalahan saat proses build atau pengecekan kualitas kode.
+   - **Infrastructure Fail**: Error lingkungan (env), Docker error, atau disk penuh.
+
+---
+
+## 📝 2. FORMAT PENCATATAN
+
+Setiap error WAJIB mengikuti struktur berikut di `ERRORS.md`:
 
 ```markdown
-## [YYYY-MM-DD HH:MM] - Tiêu đề Lỗi Ngắn Gọn
+## [YYYY-MM-DD HH:MM] - Judul Error Singkat
 
 - **Type**: [Syntax/Logic/Integration/Runtime/Agent/Process]
 - **Severity**: [Low/Medium/High/Critical]
 - **File**: `path/to/file.extension:line_number`
-- **Agent**: [Tên Agent thực hiện]
-- **Root Cause**: Mô tả nguyên nhân gốc rễ (1-2 câu)
+- **Agent**: [Nama Agent yang bertugas]
+- **Root Cause**: Deskripsi penyebab utama (1-2 kalimat)
 - **Error Message**: 
   ```
-  [Code lỗi hoặc stack trace]
+  [Kode error atau stack trace]
   ```
-- **Fix Applied**: Hành động cụ thể đã thực hiện
-- **Prevention**: Cách tránh lặp lại lỗi này trong tương lai
+- **Fix Applied**: Tindakan konkret yang dilakukan untuk perbaikan
+- **Prevention**: Cara mencegah error ini terulang di masa depan
 - **Status**: [Fixed/Investigating/Deferred]
 
 ---
@@ -70,35 +70,35 @@ Mỗi lỗi PHẢI tuân thủ cấu trúc sau trong `ERRORS.md`:
 
 ---
 
-## 🔄 3. QUY TRÌNH TỰ ĐỘNG
+## 🔄 3. ALUR OTOMATIS
 
-1. **Phát hiện lỗi**: Khi Agent gặp lỗi (test fail, build fail, runtime error).
-2. **Phân loại**: Xác định Type và Severity.
-3. **Ghi nhận**: Append vào file `ERRORS.md` theo format chuẩn.
-4. **Thông báo**: Báo cho người dùng biết đã ghi lỗi và đường dẫn file.
-5. **Giải quyết**: Sửa lỗi và cập nhật Status.
-
----
-
-## 📍 4. VỊ TRÍ LƯU FILE
-
-- **File chính**: `ERRORS.md` (tại thư mục gốc dự án)
-- **Backup**: `.agent/logs/errors-[YYYY-MM].md` (theo tháng)
+1. **Deteksi Error**: Saat Agent menemui kegagalan (test fail, build fail, runtime error).
+2. **Klasifikasi**: Tentukan Tipe dan Tingkat Keparahan (Severity).
+3. **Pencatatan**: Tambahkan ke file `ERRORS.md` sesuai format standar.
+4. **Notifikasi**: Beritahu pengguna bahwa error telah dicatat beserta path filenya.
+5. **Resolusi**: Perbaiki error dan perbarui Status.
 
 ---
 
-## ⚠️ 5. LƯU Ý QUAN TRỌNG
+## 📍 4. LOKASI PENYIMPANAN
 
-1. **Không bao giờ xóa lỗi cũ**: Lỗi là tài sản học tập.
-2. **Luôn cập nhật Status**: Đánh dấu Fixed khi đã giải quyết.
-3. **Privacy**: Không log thông tin nhạy cảm (API Key, Password).
-4. **Review định kỳ**: Cuối tuần xem lại các lỗi để rút kinh nghiệm.
+- **File Utama**: `ERRORS.md` (di root direktori proyek)
+- **Backup**: `.agent/logs/errors-[YYYY-MM].md` (berdasarkan bulan)
 
 ---
 
-## 🎓 6. HỌC TỪ LỖI
+## ⚠️ 5. CATATAN PENTING
 
-Mỗi lỗi lặp lại 2 lần trở lên PHẢI được biến thành:
-- **Rule mới**: Để ngăn chặn tự động
-- **Test case**: Để phát hiện sớm
-- **Checklist item**: Trong pre-flight check
+1. **Jangan Hapus Error Lama**: Error adalah aset pembelajaran.
+2. **Selalu Update Status**: Tandai Fixed jika sudah selesai.
+3. **Privasi**: Jangan mencatat informasi sensitif (API Key, Password).
+4. **Review Berkala**: Tinjau kembali daftar error di akhir pekan.
+
+---
+
+## 🎓 6. BELAJAR DARI KESALAHAN
+
+Setiap error yang terulang lebih dari 2 kali WAJIB diubah menjadi:
+- **Rule Baru**: Untuk pencegahan otomatis.
+- **Test Case**: Untuk deteksi dini.
+- **Checklist Item**: Dalam pengecekan sebelum eksekusi (pre-flight check).

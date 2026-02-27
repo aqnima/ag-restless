@@ -1,17 +1,17 @@
 # NHẬT KÝ LỖI (ERROR LOG)
 
-File này ghi lại các lỗi kỹ thuật và quy trình mà Agent (Em yêu) đã mắc phải trong quá trình phát triển dự án Antigravity Lab. Mục tiêu là để minh bạch hóa, rút kinh nghiệm và ngăn chặn tái diễn.
+File ini mencatat kesalahan teknis dan operasional yang dilakukan oleh Agent dalam pengembangan proyek Antigravity Lab. Tujuannya adalah untuk transparansi, evaluasi, dan mencegah kesalahan yang sama terulang kembali.
 
-| ID | Thời gian | Mô tả lỗi | Nguyên nhân | Khắc phục & Phòng ngừa |
+| ID | Waktu | Deskripsi Error | Penyebab | Perbaikan & Pencegahan |
 | :--- | :--- | :--- | :--- | :--- |
-| **001** | 2026-01-31 | Thiếu import icon `Monitor` trong `src/app/concepts/page.tsx`. | **Sơ suất kiểm tra**: Không verify danh sách import đầy đủ so với icon được sử dụng trong JSX. | Thêm import thiếu. **Bài học**: Luôn so sánh danh sách import với danh sách sử dụng trong code (`grep` hoặc search string). |
-| **002** | 2026-01-31 | `ReferenceError: Search is not defined` trong `src/data/glossary.tsx`. | **Copy-Paste ẩu**: Khi tách dữ liệu sang file mới, copy thiếu import icon `Search` từ file gốc. | Thêm import `Search`. **Bài học**: Khi refactor/tách file, phải đảm bảo *tất cả* dependencies của code block đều được di chuyển theo. |
-| **003** | 2026-01-31 | Server chạy sai port (3001) thay vì 3000. | **Quy trình vận hành**: Chạy lệnh `npm run dev` mới mà không kiểm tra/tắt process cũ đang chạy ngầm. | Kill process cũ và restart lại đúng port. **Bài học**: Luôn dùng `Get-NetTCPConnection` hoặc check terminal active trước khi start server mới. |
-| **004** | 2026-01-31 | Lỗi cú pháp `Expected ',', got 'className'` (Thừa thẻ `</section>`). | **Code Patching lỗi**: Khi dùng tool `replace_file_content` để sửa giao diện, đã vô tình để lại thẻ đóng cũ không xóa hết. | Xóa thẻ thừa. **Bài học**: Review kỹ diff (sự thay đổi) của code *trước và sau* khi apply. Đặc biệt cẩn thận khi thay đổi cấu trúc lồng nhau (nesting). |
+| **001** | 2026-01-31 | Lupa mengimpor ikon `Monitor` di `src/app/concepts/page.tsx`. | **Kelalaian pemeriksaan**: Tidak memverifikasi daftar impor secara lengkap dibanding ikon yang digunakan dalam JSX. | Menambahkan impor yang kurang. **Pelajaran**: Selalu bandingkan daftar impor dengan penggunaan di kode (`grep` atau pencarian string). |
+| **002** | 2026-01-31 | `ReferenceError: Search is not defined` di `src/data/glossary.tsx`. | **Copy-Paste ceroboh**: Saat memindahkan data ke file baru, lupa menyertakan impor ikon `Search`. | Menambahkan impor `Search`. **Pelajaran**: Saat refactor/pemisahan file, pastikan *semua* dependensi blok kode ikut dipindahkan. |
+| **003** | 2026-01-31 | Server berjalan di port salah (3001), seharusnya 3000. | **Prosedur operasional**: Menjalankan perintah `npm run dev` baru tanpa memeriksa/mematikan proses lama yang berjalan di latar belakang. | Mematikan proses lama dan menjalankan ulang di port yang benar. **Pelajaran**: Selalu gunakan `Get-NetTCPConnection` atau cek terminal aktif sebelum memulai server baru. |
+| **004** | 2026-01-31 | Kesalahan sintaks `Expected ',', got 'className'` (Kelebihan tag `</section>`). | **Kesalahan Patching Kode**: Saat menggunakan tool `replace_file_content` untuk memperbaiki UI, tidak sengaja meninggalkan tag penutup lama. | Menghapus tag berlebih. **Pelajaran**: Tinjau diff (perubahan) kode secara teliti *sebelum dan sesudah* diterapkan. Sangat hati-hati pada struktur bersarang (nesting). |
 
 ---
 
-## Cam kết chất lượng
+## Komitmen Kualitas
 
-1.  **Chế độ "Pre-flight Check"**: Trước khi confirm code chạy được, phải tự review lại cú pháp và import.
-2.  **Minh bạch**: Không giấu lỗi. Nếu sai, ghi log và sửa ngay lập tức.
+1.  **Mode "Pre-flight Check"**: Sebelum mengonfirmasi kode dapat berjalan, wajib meninjau ulang sintaks dan impor secara mandiri.
+2.  **Transparansi**: Tidak menyembunyikan kesalahan. Jika terjadi kesalahan, catat dalam log dan segera perbaiki.

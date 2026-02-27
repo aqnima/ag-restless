@@ -3,39 +3,39 @@ trigger: glob
 glob: "**/*.{py,js,ts,go,rs,sql,php,java}"
 ---
 
-# BUSINESS.MD - Business Logic & Domain Standards
+# BUSINESS.MD - Logika Bisnis & Standar Domain
 
-> **Mục tiêu**: Đảm bảo Logic Nghiệp vụ (Business Logic) chính xác, tuân thủ DDD và dễ dàng Audit.
+> **Mantra**: Memastikan Logika Bisnis (Business Logic) akurat, mematuhi DDD, dan mudah diaudit.
 
 ---
 
 ## 💼 1. DOMAIN-DRIVEN DESIGN (DDD)
 
 1. **Ubiquitous Language**:
-   - Sử dụng từ vựng thống nhất giữa Code và Nghiệp vụ (Ví dụ: Nếu cty gọi là `Shipment`, không được code là `Delivery`).
+   - Gunakan kosakata yang konsisten antara Kode dan Bisnis (Contoh: Jika bisnis menggunakan istilah `Shipment`, jangan gunakan `Delivery` di kode).
 2. **Rich Models**:
-   - Logic nghiệp vụ nằm trong Entity/Model, không nằm rải rác ở Controller.
-   - Ví dụ: `order.cancel()` thay vì `orderService.cancelOrder(order)`.
+   - Logika bisnis harus berada di dalam Entity/Model, bukan tersebar di Controller.
+   - Contoh: `order.cancel()` lebih baik daripada `orderService.cancelOrder(order)`.
 
 ---
 
-## 🛡️ 2. TRANSACTION & AUDIT
+## 🛡️ 2. TRANSAKSI & AUDIT
 
-1. **ACID**: Mọi thao tác thay đổi dữ liệu liên quan đến tiền/trạng thái quan trọng BẮT BUỘC phải nằm trong Transaction.
+1. **ACID**: Semua operasi perubahan data yang berkaitan dengan uang atau status penting WAJIB berada dalam sebuah Transaksi.
 2. **Audit Logging**:
-   - Ghi lại "Ai làm gì, lúc nào, giá trị cũ/mới".
-   - Không được phép "Soft Delete" dữ liệu tài chính (Dùng `status: cancelled` thay vì xóa dòng).
+   - Catat "Siapa melakukan apa, kapan, dan nilai lama/baru".
+   - Dilarang melakukan "Soft Delete" pada data keuangan (Gunakan `status: cancelled` daripada menghapus baris).
 
 ---
 
-## 💰 3. MONEY & PRECISION
+## 💰 3. UANG & PRESISI
 
-1. **No Float**: Cấm tuyệt đối dùng `float` hoặc `double` để tính tiền.
-2. **Decimal/Int**: Sử dụng `Decimal` (Python/C#) hoặc `BigInt` (JS) lưu đơn vị nhỏ nhất (cents/xu).
+1. **No Float**: Dilarang keras menggunakan tipe data `float` atau `double` untuk perhitungan uang.
+2. **Decimal/Int**: Gunakan `Decimal` (Python/C#) atau `BigInt` (JS) dengan menyimpan unit terkecil (seperti sen).
 
 ---
 
-## 🔒 4. AUTHORIZATION (RBAC/ABAC)
+## 🔒 4. OTORISASI (RBAC/ABAC)
 
-1. **Check Permission**: Kiểm tra quyền TRƯỚC khi thực hiện hành động.
-2. **Ownership**: Đảm bảo User A không thể sửa đơn hàng của User B (IDOR Check).
+1. **Check Permission**: Periksa izin akses SEBELUM melakukan tindakan.
+2. **Ownership**: Pastikan Pengguna A tidak bisa mengubah pesanan Pengguna B (Pemeriksaan IDOR).

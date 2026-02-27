@@ -3,37 +3,37 @@ trigger: glob
 glob: "**/*.{js,jsx,ts,tsx,css,scss,html,vue,svelte,dart,swift,kt,xml}"
 ---
 
-# FRONTEND.MD - Client-Side Mastery
+# FRONTEND.MD - Penguasaan Sisi Klien
 
-> **Mục tiêu**: Quản lý thống nhất Giao diện Web & Mobile. Một nguồn chân lý cho trải nghiệm người dùng.
+> **Mantra**: Pengelolaan terpadu untuk Antarmuka Web & Mobile. Satu sumber kebenaran untuk pengalaman pengguna (UX).
 
 ---
 
-## 🎨 1. PREMIUM UX/UI
+## 🎨 1. UX/UI PREMIUM
 
-1. **Aesthetics**: Màu sắc HSL tinh chỉnh, Typography chuẩn (Inter/Roboto).
-2. **Spacing**: Hệ thống lưới 4px/8px. Whitespace là sang trọng.
-3. **Feedback**: Mọi tương tác (Click, Tap) đều phải có phản hồi thị giác ngay lập tức.
+1. **Estetika**: Warna HSL yang dikurasi, Tipografi standar (Inter/Roboto).
+2. **Spacing**: Sistem grid 4px/8px. Ruang kosong (whitespace) adalah kemewahan.
+3. **Feedback**: Setiap interaksi (Klik, Ketuk) wajib memberikan umpan balik visual instan.
 
 ---
 
 ## 📱 2. MOBILE & RESPONSIVE
 
-1. **Touch Targets**: Button tối thiểu 44x44px (Chuẩn ngón tay cái).
-2. **Safe Areas**: Tôn trọng tai thỏ (Notch) và Home Indicator trên iOS/Android.
-3. **Mobile-First**: Code CSS cho mobile trước, override cho PC sau.
+1. **Touch Targets**: Tombol minimal 44x44px (Standar ibu jari).
+2. **Safe Areas**: Hormati Notch dan Home Indicator pada iOS/Android.
+3. **Mobile-First**: Gunakan pendekatan Mobile-First dalam penulisan CSS.
 
 ---
 
-## ⚡ 3. PERFORMANCE DOMAIN
+## ⚡ 3. DOMAIN PERFORMA
 
 1. **Core Web Vitals**: LCP < 2.5s, CLS < 0.1, FID < 100ms.
-2. **Optimistic UI**: Cập nhật giao diện TRƯỚC khi API trả về (Zalo/Facebook style).
-3. **Asset Optimization**: Ảnh WebP, Video lazy-load.
+2. **Optimistic UI**: Perbarui antarmuka SEBELUM API memberikan respon (gaya Zalo/Facebook).
+3. **Optimasi Aset**: Gunakan format WebP untuk gambar, lazy-load untuk video.
 
 ---
 
-## 🛡️ 4. STATE & COMPONENT
+## 🛡️ 4. STATE & KOMPONEN
 
-1. **Atomic Design**: Component nhỏ, tái sử dụng cao (`<Button />`, `<INPUT />`).
-2. **State**: Server State (TanStack Query) !== Client State (Zustand/Context). Tách biệt rõ ràng.
+1. **Atomic Design**: Gunakan komponen kecil yang sangat reusable (`<Button />`, `<INPUT />`).
+2. **State**: Server State (TanStack Query) !== Client State (Zustand/Context). Pisahkan dengan jelas.
